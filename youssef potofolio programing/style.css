@@ -1,0 +1,403 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    scroll-behavior: smooth;
+    padding-top: 70px;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    position: relative;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 0;
+    position: relative;
+}
+
+/* 🔥 Underline Indicator */
+.indicator {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+
+    height: 2px;
+    width: 0;
+
+    background: #ffd369;
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+/* الجزء اللي فيه اللينكات + الزرار */
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+
+/* active */
+.nav-links a.active {
+    color: #ffd369;
+}
+
+/* underline */
+.nav-indicator {
+    position: absolute;
+
+    bottom: 0; /* خليها تحت اللينكات مباشرة */
+    left: 0;
+
+    height: 2px;
+    width: 0;
+
+    background: #ffd369;
+    transition: 0.3s ease;
+}
+
+/* smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    display: flex;
+    justify-content: center;   /* في النص أفقي */
+    align-items: center;       /* في النص عمودي */
+    
+    height: calc(100vh - 70px); /* عشان الناف بار */
+    
+    text-align: center;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    margin: auto;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 120px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        height: auto;
+        padding: 20px;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #667eea;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Sections */
+.section {
+    padding: 250px 20px;
+    text-align: center;
+    color: white;
+
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Skills */
+.skills {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: rgba(255,255,255,0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+
+    transition: 0.3s;
+    cursor: default;
+}
+
+.skill img {
+    width: 20px;
+    height: 20px;
+}
+
+.skill span {
+    color: white;
+    font-size: 13px;
+}
+
+/* Hover */
+.skill:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.35);
+}
+
+/* Dark Mode */
+body.dark {
+    background: #121212;
+}
+
+body.dark .card {
+    background: #1e1e1e;
+    color: white;
+}
+
+body.dark nav {
+    background: rgba(0,0,0,0.6);
+}
+
+body.dark .skills span {
+    background: rgba(255,255,255,0.08);
+}
+body.dark .skill {
+    background: rgba(255,255,255,0.08);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 55px;
+    height: 55px;
+    background: #25D366;
+    color: white;
+    font-size: 26px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+    text-decoration: none;
+
+    transition: 0.3s;
+    z-index: 999;
+}
+
+/* Hover effect */
+.whatsapp-float:hover {
+    transform: scale(1.1) rotate(10deg);
+    background: #1ebe5d;
+}
+
+
+
+/* الزرار */
+.theme-toggle {
+    width: 70px;
+    height: 34px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    padding: 3px;
+    background: linear-gradient(to right, #87ceeb, #ffffff);
+    transition: 0.5s;
+}
+
+/* الدايرة */
+.toggle-circle {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.5s;
+}
+
+/* الأيقونة */
+.icon {
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+/* Dark Mode */
+body.dark .theme-toggle {
+    background: linear-gradient(to right, #0b1d3a, #000);
+}
+
+body.dark .toggle-circle {
+    transform: translateX(36px);
+    background: #1e1e1e;
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .theme-toggle {
+        width: 50px;
+        height: 26px;
+    }
+}
+
+
+/* شكل اللينكات في الديسكتوب */
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+/* زر الهامبرجر */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;   /* مهم جدًا */
+        position: absolute;
+        top: 60px;
+        right: 15px;
+
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+
+        width: 180px;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 10px;
+
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+
+        width: 180px;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+.nav-links {
+    position: relative;
+}
+
+.indicator {
+    position: absolute;
+    bottom: -5px;
+    height: 2px;
+    background: #ffd369;
+    transition: 0.3s;
+}
